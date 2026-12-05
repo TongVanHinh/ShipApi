@@ -1,0 +1,25 @@
+@host = http://localhost:5000
+
+### Tạo chuyến
+POST {{host}}/api/trips
+Content-Type: application/json
+
+{
+  "type": "Booking",
+  "pickup": "KDC Jamona Golden Silk",
+  "destination": "MiTek Vietnam",
+  "km": 6.7,
+  "rideIds": ["vip", "deal4"]
+}
+
+### Danh sách
+GET {{host}}/api/trips
+
+### Lọc theo trạng thái
+GET {{host}}/api/trips?status=Cancelled
+
+### Chi tiết
+GET {{host}}/api/trips/1
+
+### Hủy
+POST {{host}}/api/trips/1/cancel
